@@ -52,6 +52,7 @@ function App() {
       </header>
 
       <main className={styles.main}>
+        <div className={styles.colMain}>
         <div className={styles.top}>
           <section className={`${styles.balance} glass glass--sky`} aria-label="Saldo atual">
             <p className={styles.balanceLabel}>Saldo atual</p>
@@ -70,6 +71,9 @@ function App() {
           </Suspense>
         </SectionCard>
 
+        </div>
+
+        <div className={styles.colSide}>
         <SectionCard className={styles.areaCat} title="Gastos por categoria">
           <ExpensesSummary transactions={transactions} categories={categories}/>
         </SectionCard>
@@ -77,6 +81,7 @@ function App() {
         <SectionCard className={styles.areaBills} title="Contas" subtitle={`${unpaid} a pagar · ${paid} ${paid === 1 ? "paga" : "pagas"}`}>
           <BillsList bills={bills} markAsPaid={markAsPaid}/>
         </SectionCard>
+        </div>
       </main>
 
       <FabMenu

@@ -168,7 +168,9 @@
   }
 
   /* No grid, o espaçamento vem do gap; a margem extra das seções sai */
-  .main > section {
+  .main > section,
+  .colMain > section,
+  .colSide > section {
     margin-top: 0;
   }
 
@@ -178,18 +180,44 @@
   .areaBills { grid-area: bills; }
 }
 
-/* Computador: três colunas, transações numa coluna lateral à direita */
+/* Colunas do desktop: no celular e no tablet não existem, os cards ficam direto no grid */
+.colMain,
+.colSide {
+  display: contents;
+}
+
+/* Computador: coluna principal larga (saldo, gráfico, transações) e lateral (gastos, contas) */
 @media (min-width: 1180px) {
   .main {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      "top   top   tx"
-      "chart chart tx"
-      "cat   bills tx";
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: none;
+    gap: 20px;
   }
 
-  .areaTx {
-    position: sticky;
-    top: 24px;
+  .colMain,
+  .colSide {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .colMain > *,
+  .colSide > * {
+    grid-area: auto;
+    margin-top: 0;
+  }
+
+  /* Gráfico antes das transações (no celular, as transações vêm primeiro) */
+  .colMain > .areaChart { order: 1; }
+  .colMain > .areaTx { order: 2; }
+
+  .colMain > .areaTx {
+    padding: 18px 18px 16px;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    border: 1px solid var(--color-surface-border);
+    box-shadow: var(--shadow-surface);
   }
 }

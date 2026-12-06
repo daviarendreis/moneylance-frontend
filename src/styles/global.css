@@ -99,3 +99,12 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Sem barra de rolagem visível: a página continua rolando com roda, toque e teclado */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
