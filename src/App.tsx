@@ -60,21 +60,21 @@ function App() {
           <NextBillCard bills={bills} />
         </div>
 
-        <SectionCard title="Últimas transações" variant="plain">
+        <SectionCard title="Últimas transações" variant="plain" className={styles.areaTx}>
           <TransactionsList transactions={transactions} categories={categories}/>
         </SectionCard>
 
-        <SectionCard title="Últimos 30 dias" subtitle="Seu saldo dia a dia">
+        <SectionCard className={styles.areaChart} title="Últimos 30 dias" subtitle="Seu saldo dia a dia">
           <Suspense fallback={<div className={styles.chartFallback} aria-hidden="true" />}>
             <BalanceChart history={getBalanceHistory(transactions)}/>
           </Suspense>
         </SectionCard>
 
-        <SectionCard title="Gastos por categoria">
+        <SectionCard className={styles.areaCat} title="Gastos por categoria">
           <ExpensesSummary transactions={transactions} categories={categories}/>
         </SectionCard>
 
-        <SectionCard title="Contas" subtitle={`${unpaid} a pagar · ${paid} ${paid === 1 ? "paga" : "pagas"}`}>
+        <SectionCard className={styles.areaBills} title="Contas" subtitle={`${unpaid} a pagar · ${paid} ${paid === 1 ? "paga" : "pagas"}`}>
           <BillsList bills={bills} markAsPaid={markAsPaid}/>
         </SectionCard>
       </main>

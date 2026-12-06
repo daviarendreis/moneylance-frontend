@@ -123,3 +123,73 @@
   border-radius: 12px;
   background: var(--color-neutral-fill);
 }
+
+/*
+ * Tablet e computador: em vez de uma coluna centralizada, os cards viram um
+ * dashboard em grid que ocupa a largura da tela.
+ */
+@media (min-width: 768px) {
+  .app {
+    max-width: 1320px;
+    padding-top: calc(env(safe-area-inset-top) + 28px);
+    padding-left: calc(env(safe-area-inset-left) + 32px);
+    padding-right: calc(env(safe-area-inset-right) + 32px);
+  }
+
+  .header {
+    padding-bottom: 24px;
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "top   top"
+      "chart chart"
+      "tx    cat"
+      "tx    bills";
+    align-items: start;
+    gap: 20px;
+  }
+
+  /* Saldo e próxima conta lado a lado */
+  .top {
+    grid-area: top;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .top > * {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* No grid, o espaçamento vem do gap; a margem extra das seções sai */
+  .main > section {
+    margin-top: 0;
+  }
+
+  .areaChart { grid-area: chart; }
+  .areaTx    { grid-area: tx; }
+  .areaCat   { grid-area: cat; }
+  .areaBills { grid-area: bills; }
+}
+
+/* Computador: três colunas, transações numa coluna lateral à direita */
+@media (min-width: 1180px) {
+  .main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "top   top   tx"
+      "chart chart tx"
+      "cat   bills tx";
+  }
+
+  .areaTx {
+    position: sticky;
+    top: 24px;
+  }
+}

@@ -6,12 +6,14 @@ interface SectionCardProps {
     subtitle?: string
     /** Apresentação: "card" (superfície branca, padrão) ou "plain" (direto sobre o fundo) */
     variant?: "card" | "plain"
+    /** Classe extra (ex.: posição no grid do dashboard) */
+    className?: string
     children: ReactNode
 }
 
-export default function SectionCard({ title, subtitle, variant = "card", children }: SectionCardProps) {
+export default function SectionCard({ title, subtitle, variant = "card", className, children }: SectionCardProps) {
     return (
-        <section className={`${styles.section} ${variant === "plain" ? styles.plain : styles.card}`}>
+        <section className={`${styles.section} ${variant === "plain" ? styles.plain : styles.card} ${className ?? ""}`}>
             {title ? (
                 <div className={styles.header}>
                     <h2 className={styles.title}>{title}</h2>
