@@ -1,5 +1,4 @@
 import { useState } from "react";
-import formatCurrency from "../logic/formatCurrency";
 import type { Bill } from "../types/bill";
 import { CheckIcon } from "./ui/icons";
 import styles from "./BillsList.module.css";
@@ -22,7 +21,6 @@ export default function BillsList ({bills, markAsPaid}: BillsListProps) {
                 <li key={bill.id} className={`${styles.row} ${bill.isPaid ? styles.paid : ""} ${!bill.isPaid && isOverdue(bill.dueDate) ? styles.late : ""}`}>
                     <span className={styles.text}>
                         <span className={styles.description}>{bill.description}</span>
-                        <span className={`${styles.amount} tabular`}>{formatCurrency(bill.amount)}</span>
                         <span className={styles.meta}>
                             {!bill.isPaid && isOverdue(bill.dueDate) ? <span className={styles.lateBadge}>Atrasada</span> : null}
                             {isOverdue(bill.dueDate) ? "Venceu" : "Vence"} {formatDate(bill.dueDate)}{bill.isRecurring ? " · Todo mês" : ""}

@@ -1,4 +1,3 @@
-import formatCurrency from "../logic/formatCurrency";
 import formatDate from "../logic/formatDate";
 import getNextBill from "../logic/getNextBill";
 import isOverdue from "../logic/isOverdue";
@@ -41,7 +40,6 @@ export default function NextBillCard({ bills }: NextBillCardProps) {
                 )}
             </p>
             <p className={styles.description}>{bill.description}</p>
-            <p className={`${styles.amount} tabular`}>{formatCurrency(bill.amount)}</p>
         </section>
     )
 }

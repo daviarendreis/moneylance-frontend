@@ -31,11 +31,15 @@
   color: var(--color-expense-text);
 }
 
+/* Sem valor, o nome da conta ocupa a linha toda e ganha destaque */
 .description {
+  grid-column: 1 / -1;
   min-width: 0;
-  font-size: var(--text-body);
-  line-height: 1.3;
-  font-weight: 700;
+  margin-top: 2px;
+  font-size: var(--text-title);
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
