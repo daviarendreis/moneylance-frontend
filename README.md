@@ -40,7 +40,7 @@ Data added in the app lives in React state only and resets on reload, because th
 | Recharts                     | Balance chart, loaded lazily with `React.lazy` so the app renders without waiting for the chart library |
 | CSS Modules                  | Component-scoped styles, with shared design tokens in `src/styles/tokens.css`                           |
 | vite-plugin-pwa (Workbox)    | Service worker and offline caching                                                                      |
-| @fontsource-variable/manrope | Self-hosted font, so it is cached together with the app                                                 |
+| @fontsource-variable/figtree | Self-hosted font, so it is cached together with the app                                                 |
 | ESLint + typescript-eslint   | Linting                                                                                                 |
 | gh-pages                     | Deploy to GitHub Pages                                                                                  |
 

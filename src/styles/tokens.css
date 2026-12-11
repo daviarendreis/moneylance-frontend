@@ -1,7 +1,9 @@
 /*
  * TOKENS
- * Tema claro: vidro embaçado numa manhã fria, com sol nascendo.
- * Tema escuro: a mesma cena à noite — céu azul-noite, brilho azul no topo, laranja aceso.
+ * Paleta da marca: ameixa (#2A1B3D), latão (#D9A441) e marfim (#F4EFE6).
+ * Tema claro: fundo marfim, cards brancos com borda, texto ameixa.
+ * Tema escuro: grafite quente (quase preto), texto marfim.
+ * Entradas em verde-sálvia; saídas e ações em latão. Sem brilhos nem degradês.
  *
  * O tema escuro vale quando:
  *  - o aparelho está no modo escuro e a pessoa não escolheu "claro" no app; ou
@@ -12,58 +14,59 @@
   color-scheme: light;
 
   /* Texto */
-  --color-ink: #0e2238;
-  --color-muted: #5a6b7d;
-  --color-placeholder: #687585; /* 4,7:1 sobre branco */
+  --color-ink: #2a1b3d;
+  --color-brand-lance: #b8862a; /* "lance" do nome no cabeçalho */
+  --color-muted: #5c5368;
+  --color-placeholder: #746a80; /* 4,7:1 sobre branco */
   --color-on-accent: #ffffff;
-  --color-line: rgba(14, 34, 56, 0.08);
-  --color-field-border: rgba(14, 34, 56, 0.12);
+  --color-line: rgba(42, 27, 61, 0.1);
+  --color-field-border: rgba(42, 27, 61, 0.12);
 
   /* Fundo da página */
-  --color-bg: #f5f8fb;
-  --color-sky: #eaf4fc;
-  --color-sky-wash: #b9dbf6;
+  --color-bg: #ece6da;
+  --color-sky: #ece6da;
+  --color-sky-wash: transparent;
 
   /* Superfícies sólidas */
   --color-surface: #ffffff;
-  --color-surface-border: rgba(14, 34, 56, 0.06);
-  --color-surface-warm: #fff5ee;
-  --color-surface-warm-border: rgba(232, 101, 15, 0.14);
-  --color-neutral-fill: rgba(14, 34, 56, 0.05);
-  --color-hover-fill: rgba(14, 34, 56, 0.09);
-  --color-tile: #0e2238; /* quadradinhos de ícone */
-  --color-track: rgba(14, 34, 56, 0.07); /* trilho das barras */
-  --color-handle: rgba(14, 34, 56, 0.18);
+  --color-surface-border: rgba(42, 27, 61, 0.1);
+  --color-surface-warm: #fbf5e9;
+  --color-surface-warm-border: rgba(184, 134, 42, 0.2);
+  --color-neutral-fill: rgba(42, 27, 61, 0.05);
+  --color-hover-fill: rgba(42, 27, 61, 0.09);
+  --color-tile: #2a1b3d; /* quadradinhos de ícone */
+  --color-track: rgba(42, 27, 61, 0.07); /* trilho das barras */
+  --color-handle: rgba(42, 27, 61, 0.18);
 
   /* Campos de formulário */
   --color-field-bg: rgba(255, 255, 255, 0.85);
-  --color-segment-track: rgba(14, 34, 56, 0.06);
+  --color-segment-track: rgba(42, 27, 61, 0.06);
   --color-segment-on: #ffffff;
-  --color-switch-off: rgba(14, 34, 56, 0.16);
+  --color-switch-off: rgba(42, 27, 61, 0.16);
 
   /* Entradas */
-  --color-income: #2b78c9;
-  --color-income-text: #1f65b0;
-  --color-income-soft: #e3f0fb;
+  --color-income: #3d7d66;
+  --color-income-text: #2e6652;
+  --color-income-soft: #e1ede6;
 
   /* Saídas e destaque */
-  --color-expense: #e8650f;
-  --color-expense-text: #b9500b;
-  --color-expense-soft: #fdebdd;
-  --color-expense-light: #f3a26b;
-  --color-expense-strong: #c4500a; /* fundo do "Adicionar": 4,7:1 com texto branco */
-  --color-expense-deep: #9a4209;
-  --color-pay-hover: #fbe1cf;
-  --color-pay-active: #fbdcc6;
-  --color-submit-hover: #b3490a;
+  --color-expense: #c08a2e;
+  --color-expense-text: #8a6218;
+  --color-expense-soft: #f6ebd3;
+  --color-expense-light: #ddbb7a;
+  --color-expense-strong: #8c6316; /* fundo do "Adicionar": 4,7:1 com texto branco */
+  --color-expense-deep: #6e4d10;
+  --color-pay-hover: #f1e2c2;
+  --color-pay-active: #ebd8b0;
+  --color-submit-hover: #74520f;
 
   /* Menu e folha */
-  --color-backdrop: linear-gradient(180deg, rgba(14, 34, 56, 0.1) 0%, rgba(14, 34, 56, 0.32) 100%);
-  --color-sheet-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 250, 254, 0.82) 60%, rgba(255, 255, 255, 0.9) 100%);
+  --color-backdrop: linear-gradient(180deg, rgba(42, 27, 61, 0.1) 0%, rgba(42, 27, 61, 0.32) 100%);
+  --color-sheet-bg: linear-gradient(170deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 246, 240, 0.82) 60%, rgba(255, 255, 255, 0.9) 100%);
   --color-sheet-edge: #ffffff;
 
   /* Tipografia */
-  --font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, -apple-system, sans-serif;
   --text-caption: 14px;
   --text-label: 15px;
   --text-body: 17px;
@@ -85,22 +88,22 @@
     inset 0 -1px 1px rgba(255, 255, 255, 0.4),
     inset 1px 0 1px rgba(255, 255, 255, 0.22),
     inset -1px 0 1px rgba(255, 255, 255, 0.22);
-  --glass-shadow: 0 6px 18px rgba(14, 34, 56, 0.1);
+  --glass-shadow: 0 6px 18px rgba(42, 27, 61, 0.1);
 
   /* Vidro do saldo */
-  --glass-sky-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.72) 0%, rgba(196, 226, 250, 0.36) 50%, rgba(255, 255, 255, 0.46) 100%);
-  --glass-sky-border: rgba(255, 255, 255, 0.75);
-  --glass-sky-glow: inset 0 -14px 28px rgba(255, 255, 255, 0.2);
-  --glass-sky-shadow: 0 14px 34px rgba(43, 120, 201, 0.16), 0 1px 3px rgba(14, 34, 56, 0.06);
+  --glass-sky-bg: #ffffff;
+  --glass-sky-border: rgba(42, 27, 61, 0.1);
+  --glass-sky-glow: none;
+  --glass-sky-shadow: 0 1px 2px rgba(42, 27, 61, 0.06), 0 6px 20px rgba(42, 27, 61, 0.06);
 
   /* Sombras */
   --shadow-surface:
-    0 1px 2px rgba(14, 34, 56, 0.04),
-    0 6px 20px rgba(14, 34, 56, 0.05);
-  --shadow-float: 0 10px 28px rgba(14, 34, 56, 0.16), 0 1px 3px rgba(14, 34, 56, 0.08);
-  --shadow-float-hover: 0 12px 32px rgba(14, 34, 56, 0.2), 0 1px 3px rgba(14, 34, 56, 0.08);
-  --shadow-sheet: 0 -12px 40px rgba(14, 34, 56, 0.18);
-  --shadow-mark: 0 2px 6px rgba(14, 34, 56, 0.18);
+    0 1px 2px rgba(42, 27, 61, 0.04),
+    0 6px 20px rgba(42, 27, 61, 0.05);
+  --shadow-float: 0 10px 28px rgba(42, 27, 61, 0.16), 0 1px 3px rgba(42, 27, 61, 0.08);
+  --shadow-float-hover: 0 12px 32px rgba(42, 27, 61, 0.2), 0 1px 3px rgba(42, 27, 61, 0.08);
+  --shadow-sheet: 0 -12px 40px rgba(42, 27, 61, 0.18);
+  --shadow-mark: 0 2px 6px rgba(42, 27, 61, 0.18);
 }
 
 /* ---------- Tema escuro ---------- */
@@ -109,46 +112,47 @@
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --color-ink: #eaf1f8;
-    --color-muted: #9aabbd;
-    --color-placeholder: #8696a9;
+    --color-ink: #f4efe6;
+    --color-brand-lance: #d9a441;
+    --color-muted: #b0a9b0;
+    --color-placeholder: #968f97;
     --color-line: rgba(255, 255, 255, 0.08);
     --color-field-border: rgba(255, 255, 255, 0.14);
 
-    --color-bg: #0b1726;
-    --color-sky: #0b1726;
-    --color-sky-wash: #1b3a63;
+    --color-bg: #151315;
+    --color-sky: #151315;
+    --color-sky-wash: transparent;
 
-    --color-surface: #13233a;
+    --color-surface: #1f1c20;
     --color-surface-border: rgba(255, 255, 255, 0.06);
-    --color-surface-warm: #2b1e16;
-    --color-surface-warm-border: rgba(240, 122, 42, 0.28);
+    --color-surface-warm: #262016;
+    --color-surface-warm-border: rgba(217, 164, 65, 0.28);
     --color-neutral-fill: rgba(255, 255, 255, 0.07);
     --color-hover-fill: rgba(255, 255, 255, 0.11);
-    --color-tile: #24456e;
+    --color-tile: #2b272d;
     --color-track: rgba(255, 255, 255, 0.09);
     --color-handle: rgba(255, 255, 255, 0.24);
 
     --color-field-bg: rgba(255, 255, 255, 0.05);
     --color-segment-track: rgba(255, 255, 255, 0.07);
-    --color-segment-on: #1d3352;
+    --color-segment-on: #2e2a30;
     --color-switch-off: rgba(255, 255, 255, 0.2);
 
-    --color-income: #5aa2e8;
-    --color-income-text: #84bdf2;
-    --color-income-soft: rgba(90, 162, 232, 0.16);
+    --color-income: #6fb596;
+    --color-income-text: #8fcfb2;
+    --color-income-soft: rgba(111, 181, 150, 0.14);
 
-    --color-expense: #f07a2a;
-    --color-expense-text: #ff9c5b;
-    --color-expense-soft: rgba(240, 122, 42, 0.16);
-    --color-expense-light: #b9682f;
-    --color-expense-deep: #ffb27d;
-    --color-pay-hover: rgba(240, 122, 42, 0.24);
-    --color-pay-active: rgba(240, 122, 42, 0.3);
-    --color-submit-hover: #d65c12;
+    --color-expense: #d9a441;
+    --color-expense-text: #e8be6a;
+    --color-expense-soft: rgba(217, 164, 65, 0.16);
+    --color-expense-light: #9c7a3a;
+    --color-expense-deep: #f0ce8a;
+    --color-pay-hover: rgba(217, 164, 65, 0.24);
+    --color-pay-active: rgba(217, 164, 65, 0.3);
+    --color-submit-hover: #a57a22;
 
-    --color-backdrop: linear-gradient(180deg, rgba(3, 8, 16, 0.35) 0%, rgba(3, 8, 16, 0.6) 100%);
-    --color-sheet-bg: linear-gradient(170deg, rgba(25, 43, 68, 0.97) 0%, rgba(17, 31, 51, 0.95) 100%);
+    --color-backdrop: linear-gradient(180deg, rgba(10, 5, 16, 0.35) 0%, rgba(10, 5, 16, 0.6) 100%);
+    --color-sheet-bg: linear-gradient(170deg, rgba(34, 31, 35, 0.98) 0%, rgba(28, 26, 29, 0.97) 100%);
     --color-sheet-edge: rgba(255, 255, 255, 0.1);
 
     --glass-rim:
@@ -157,9 +161,9 @@
       inset 1px 0 1px rgba(255, 255, 255, 0.08),
       inset -1px 0 1px rgba(255, 255, 255, 0.08);
     --glass-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    --glass-sky-bg: linear-gradient(150deg, rgba(120, 175, 235, 0.22) 0%, rgba(43, 120, 201, 0.12) 50%, rgba(120, 175, 235, 0.16) 100%);
-    --glass-sky-border: rgba(160, 205, 245, 0.22);
-    --glass-sky-glow: inset 0 -14px 28px rgba(120, 175, 235, 0.08);
+    --glass-sky-bg: #1f1c20;
+    --glass-sky-border: rgba(255, 255, 255, 0.08);
+    --glass-sky-glow: none;
     --glass-sky-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
 
     --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.22);
@@ -174,46 +178,47 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-ink: #eaf1f8;
-  --color-muted: #9aabbd;
-  --color-placeholder: #8696a9;
+  --color-ink: #f4efe6;
+  --color-brand-lance: #d9a441;
+  --color-muted: #b0a9b0;
+  --color-placeholder: #968f97;
   --color-line: rgba(255, 255, 255, 0.08);
   --color-field-border: rgba(255, 255, 255, 0.14);
 
-  --color-bg: #0b1726;
-  --color-sky: #0b1726;
-  --color-sky-wash: #1b3a63;
+  --color-bg: #151315;
+  --color-sky: #151315;
+  --color-sky-wash: transparent;
 
-  --color-surface: #13233a;
+  --color-surface: #1f1c20;
   --color-surface-border: rgba(255, 255, 255, 0.06);
-  --color-surface-warm: #2b1e16;
-  --color-surface-warm-border: rgba(240, 122, 42, 0.28);
+  --color-surface-warm: #262016;
+  --color-surface-warm-border: rgba(217, 164, 65, 0.28);
   --color-neutral-fill: rgba(255, 255, 255, 0.07);
   --color-hover-fill: rgba(255, 255, 255, 0.11);
-  --color-tile: #24456e;
+  --color-tile: #2b272d;
   --color-track: rgba(255, 255, 255, 0.09);
   --color-handle: rgba(255, 255, 255, 0.24);
 
   --color-field-bg: rgba(255, 255, 255, 0.05);
   --color-segment-track: rgba(255, 255, 255, 0.07);
-  --color-segment-on: #1d3352;
+  --color-segment-on: #2e2a30;
   --color-switch-off: rgba(255, 255, 255, 0.2);
 
-  --color-income: #5aa2e8;
-  --color-income-text: #84bdf2;
-  --color-income-soft: rgba(90, 162, 232, 0.16);
+  --color-income: #6fb596;
+  --color-income-text: #8fcfb2;
+  --color-income-soft: rgba(111, 181, 150, 0.14);
 
-  --color-expense: #f07a2a;
-  --color-expense-text: #ff9c5b;
-  --color-expense-soft: rgba(240, 122, 42, 0.16);
-  --color-expense-light: #b9682f;
-  --color-expense-deep: #ffb27d;
-  --color-pay-hover: rgba(240, 122, 42, 0.24);
-  --color-pay-active: rgba(240, 122, 42, 0.3);
-  --color-submit-hover: #d65c12;
+  --color-expense: #d9a441;
+  --color-expense-text: #e8be6a;
+  --color-expense-soft: rgba(217, 164, 65, 0.16);
+  --color-expense-light: #9c7a3a;
+  --color-expense-deep: #f0ce8a;
+  --color-pay-hover: rgba(217, 164, 65, 0.24);
+  --color-pay-active: rgba(217, 164, 65, 0.3);
+  --color-submit-hover: #a57a22;
 
-  --color-backdrop: linear-gradient(180deg, rgba(3, 8, 16, 0.35) 0%, rgba(3, 8, 16, 0.6) 100%);
-  --color-sheet-bg: linear-gradient(170deg, rgba(25, 43, 68, 0.97) 0%, rgba(17, 31, 51, 0.95) 100%);
+  --color-backdrop: linear-gradient(180deg, rgba(10, 5, 16, 0.35) 0%, rgba(10, 5, 16, 0.6) 100%);
+  --color-sheet-bg: linear-gradient(170deg, rgba(34, 31, 35, 0.98) 0%, rgba(28, 26, 29, 0.97) 100%);
   --color-sheet-edge: rgba(255, 255, 255, 0.1);
 
   --glass-rim:
@@ -222,9 +227,9 @@
     inset 1px 0 1px rgba(255, 255, 255, 0.08),
     inset -1px 0 1px rgba(255, 255, 255, 0.08);
   --glass-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  --glass-sky-bg: linear-gradient(150deg, rgba(120, 175, 235, 0.22) 0%, rgba(43, 120, 201, 0.12) 50%, rgba(120, 175, 235, 0.16) 100%);
-  --glass-sky-border: rgba(160, 205, 245, 0.22);
-  --glass-sky-glow: inset 0 -14px 28px rgba(120, 175, 235, 0.08);
+  --glass-sky-bg: #1f1c20;
+  --glass-sky-border: rgba(255, 255, 255, 0.08);
+  --glass-sky-glow: none;
   --glass-sky-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
 
   --shadow-surface: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.22);
@@ -236,23 +241,23 @@
 
 /* Reflexo do vidro do saldo: forte no claro, discreto no escuro */
 :root {
-  --glass-sky-sheen: 0.75;
-  --glass-sky-sheen-bottom: 0.16;
+  --glass-sky-sheen: 0;
+  --glass-sky-sheen-bottom: 0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --glass-sky-sheen: 0.16;
-    --glass-sky-sheen-bottom: 0.04;
+    --glass-sky-sheen: 0;
+    --glass-sky-sheen-bottom: 0;
   }
 }
 
 :root[data-theme="dark"] {
-  --glass-sky-sheen: 0.16;
-  --glass-sky-sheen-bottom: 0.04;
+  --glass-sky-sheen: 0;
+  --glass-sky-sheen-bottom: 0;
 }
 
-/* Alerta: conta atrasada (vermelho-tijolo; o laranja já significa "saída" e "ação") */
+/* Alerta: conta atrasada (vermelho-tijolo; o latão já significa "saída" e "ação") */
 :root {
   --color-alert: #d8442a;
   --color-alert-text: #b4321c; /* 5,2:1 sobre o fundo de alerta */
@@ -278,24 +283,24 @@
 
 /* Aviso flutuante (toast): contraste invertido em relação à página */
 :root {
-  --color-toast-bg: #0e2238;
+  --color-toast-bg: #2a1b3d;
   --color-toast-text: #ffffff;
-  --color-toast-icon: #0e2238;
-  --color-toast-icon-bg: #84bdf2;
+  --color-toast-icon: #2a1b3d;
+  --color-toast-icon-bg: #d9a441;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-toast-bg: #eaf1f8;
-    --color-toast-text: #0b1726;
+    --color-toast-bg: #f4efe6;
+    --color-toast-text: #151315;
     --color-toast-icon: #ffffff;
-    --color-toast-icon-bg: #1f65b0;
+    --color-toast-icon-bg: #2a1b3d;
   }
 }
 
 :root[data-theme="dark"] {
-  --color-toast-bg: #eaf1f8;
-  --color-toast-text: #0b1726;
+  --color-toast-bg: #f4efe6;
+  --color-toast-text: #151315;
   --color-toast-icon: #ffffff;
-  --color-toast-icon-bg: #1f65b0;
+  --color-toast-icon-bg: #2a1b3d;
 }

@@ -1,6 +1,7 @@
+import "./polyfills"
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/manrope'
+import '@fontsource-variable/figtree'
 import './styles/global.css'
 import App from './App.tsx'
 

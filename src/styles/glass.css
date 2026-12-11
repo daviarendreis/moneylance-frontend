@@ -46,15 +46,12 @@ button.glass:active {
 /* Botão flutuante */
 
 .glass--orange {
-  --glass-sheen: 0.55;
-  color: var(--color-on-accent);
-  border-color: rgba(255, 222, 196, 0.65);
-  background: linear-gradient(160deg, rgba(246, 128, 48, 0.9) 0%, rgba(214, 86, 10, 0.86) 52%, rgba(184, 70, 6, 0.92) 100%);
-  box-shadow:
-    var(--glass-rim),
-    inset 0 -6px 14px rgba(120, 40, 0, 0.22),
-    0 10px 24px rgba(232, 101, 15, 0.34),
-    0 2px 6px rgba(14, 34, 56, 0.1);
+  --glass-sheen: 0;
+  --glass-sheen-bottom: 0;
+  color: #2a1b3d; /* ameixa: branco sobre latão teria pouco contraste */
+  border-color: transparent;
+  background: #d9a441;
+  box-shadow: 0 6px 16px rgba(42, 27, 61, 0.18), 0 1px 3px rgba(42, 27, 61, 0.12);
 }
 
 /* Card do saldo */
