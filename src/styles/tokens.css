@@ -13,6 +13,7 @@
 
   /* Texto */
   --color-ink: #0e2238;
+  --color-brand-lance: #b8862a; /* "lance" do nome no cabeçalho */
   --color-muted: #5a6b7d;
   --color-placeholder: #687585; /* 4,7:1 sobre branco */
   --color-on-accent: #ffffff;
@@ -63,7 +64,7 @@
   --color-sheet-edge: #ffffff;
 
   /* Tipografia */
-  --font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, -apple-system, sans-serif;
   --text-caption: 14px;
   --text-label: 15px;
   --text-body: 17px;
@@ -110,6 +111,7 @@
     color-scheme: dark;
 
     --color-ink: #eaf1f8;
+    --color-brand-lance: #d9a441;
     --color-muted: #9aabbd;
     --color-placeholder: #8696a9;
     --color-line: rgba(255, 255, 255, 0.08);
@@ -175,6 +177,7 @@
   color-scheme: dark;
 
   --color-ink: #eaf1f8;
+  --color-brand-lance: #d9a441;
   --color-muted: #9aabbd;
   --color-placeholder: #8696a9;
   --color-line: rgba(255, 255, 255, 0.08);

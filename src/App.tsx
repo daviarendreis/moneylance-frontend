@@ -6,6 +6,7 @@ import ExpensesSummary from "./components/ExpensesSummary"
 import NextBillCard from "./components/NextBillCard"
 import TransactionsList from "./components/TransactionsList"
 import AppMark from "./components/ui/AppMark"
+import Wordmark from "./components/ui/Wordmark"
 import FabMenu from "./components/ui/FabMenu"
 import SectionCard from "./components/ui/SectionCard"
 import ThemeToggle from "./components/ui/ThemeToggle"
@@ -43,7 +44,7 @@ function App() {
       <header className={styles.header}>
         <div className={styles.brand}>
           <AppMark size={32} />
-          <h1 className={styles.brandName}>MoneyLance</h1>
+          <h1 className={styles.brandName}><Wordmark height={24} /></h1>
         </div>
         <div className={styles.headerEnd}>
           <span className={styles.month}>{getMonth()}</span>

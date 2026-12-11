@@ -52,16 +52,15 @@
   gap: 10px;
 }
 
-.brand svg {
+.brand > svg {
   flex-shrink: 0;
   border-radius: 8px;
   box-shadow: var(--shadow-mark);
 }
 
 .brandName {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  display: flex;
+  color: var(--color-ink);
 }
 
 .headerEnd {
