@@ -2,14 +2,17 @@ interface AppMarkProps {
     size?: number
 }
 
-// Marca do MoneyLance: "m" com o "l" em forma de seta laranja (mesmo desenho do ícone do app)
+// Marca do MoneyLance: uma lança (latão) atravessa e divide a moeda (marfim), sobre ameixa.
+// Mesmo desenho do favicon e do ícone do app; usa o corte para tamanhos pequenos (fresta mais larga).
 export default function AppMark({ size = 32 }: AppMarkProps) {
     return (
-        <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
-            <rect width="100" height="100" rx="23" fill="#0E2238" />
-            <path d="M22 78 V55 C22 46 26.5 42 34 42 C41.5 42 46 46 46 55 V78" fill="none" stroke="#FFFFFF" strokeWidth="10.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M46 55 C46 46 50.5 42 58 42 C65.5 42 70 46 70 56" fill="none" stroke="#FFFFFF" strokeWidth="10.5" strokeLinecap="butt" />
-            <path d="M70 78 V15 M60 25 L70 15 L80 25" fill="none" stroke="#E8650F" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+        <svg width={size} height={size} viewBox="0 0 256 256" aria-hidden="true">
+            <rect width="256" height="256" rx="57.6" fill="#2A1B3D" />
+            <g transform="translate(35.84 35.84) scale(0.72) rotate(45 128 128)">
+                <path fill="#F4EFE6" d="M100 55.2A78 78 0 0 0 100 200.8Z" />
+                <path fill="#F4EFE6" d="M156 55.2A78 78 0 0 1 156 200.8Z" />
+                <path fill="#D9A441" d="M114 214V44l14-32 14 32v170z" />
+            </g>
         </svg>
     )
 }
