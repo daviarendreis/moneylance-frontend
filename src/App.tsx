@@ -7,6 +7,7 @@ import NextBillCard from "./components/NextBillCard"
 import TransactionsList from "./components/TransactionsList"
 import AppMark from "./components/ui/AppMark"
 import Wordmark from "./components/ui/Wordmark"
+import AppBackground from "./components/ui/AppBackground"
 import FabMenu from "./components/ui/FabMenu"
 import SectionCard from "./components/ui/SectionCard"
 import ThemeToggle from "./components/ui/ThemeToggle"
@@ -41,6 +42,7 @@ function App() {
 
   return (
     <div className={styles.app}>
+      <AppBackground />
       <header className={styles.header}>
         <div className={styles.brand}>
           <AppMark size={32} />
