@@ -1,20 +1,23 @@
-import { useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import SlideCommit from "./ui/SlideCommit"
 import forms from "./forms.module.css"
 
 interface SlideSubmitProps {
     label: string
-    doneLabel: string
 }
 
 /*
  * "Arraste para adicionar" no lugar do botão de enviar.
- * Só muda a interface: ao chegar no fim, valida o formulário (mesmos "required" de antes)
- * e, se estiver tudo certo, envia o formulário como o botão fazia — o onSubmit não muda.
+ * Só muda a interface: fica desabilitado até todos os campos obrigatórios estarem preenchidos
+ * e, ao chegar no fim, envia o formulário como o botão fazia — o onSubmit não muda.
+ * A confirmação fica só com o toast: o slide não mostra efeito de "adicionado".
  */
-export default function SlideSubmit({ label, doneLabel }: SlideSubmitProps) {
+export default function SlideSubmit({ label }: SlideSubmitProps) {
     const wrapRef = useRef<HTMLDivElement>(null)
     const [width, setWidth] = useState(0)
+    const [valid, setValid] = useState(false)
+
+    const form = () => wrapRef.current?.closest("form") ?? null
 
     // O componente pede a largura em pixels: acompanha a largura do formulário
     useLayoutEffect(() => {
@@ -25,32 +28,45 @@ export default function SlideSubmit({ label, doneLabel }: SlideSubmitProps) {
         return () => observer.disconnect()
     }, [])
 
-    const form = () => wrapRef.current?.closest("form") ?? null
+    // Validade do formulário: confere a cada digitação e a cada renderização
+    // (a categoria muda por estado do React, sem evento de input)
+    // Sem lista de dependências de propósito; só atualiza quando muda, então não entra em loop
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    useEffect(() => {
+        const next = form()?.checkValidity() ?? false
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        if (next !== valid) setValid(next)
+    })
+    useEffect(() => {
+        const f = form()
+        if (!f) return
+        const check = () => setValid(f.checkValidity())
+        f.addEventListener("input", check)
+        f.addEventListener("change", check)
+        return () => {
+            f.removeEventListener("input", check)
+            f.removeEventListener("change", check)
+        }
+    }, [])
 
     return (
         <div ref={wrapRef} className={forms.slide}>
             {width > 0 ? (
                 <SlideCommit
                     label={label}
-                    doneLabel={doneLabel}
+                    doneLabel=""
                     errorLabel="Preencha os campos"
-                    onConfirm={() => {
-                        const f = form()
-                        // Campo faltando: mostra o aviso do navegador e o slide volta tremendo
-                        if (f && !f.checkValidity()) {
-                            f.reportValidity()
-                            throw new Error("invalid")
-                        }
-                    }}
-                    // Mostra o ✓ por um instante e então envia (a folha fecha e aparece o toast)
-                    onDone={() => window.setTimeout(() => form()?.requestSubmit(), 450)}
+                    disabled={!valid}
+                    onConfirm={() => { form()?.requestSubmit() }}
                     width={width}
                     height={58}
                     radius={18}
+                    weight={0.85}
                     holdMs={0}
+                    landingDip={0}
                     trackColor="var(--color-expense-strong)"
                     handleColor="#ffffff"
-                    successColor="#2b78c9"
+                    successColor="#ffffff"
                     dangerColor="#e5484d"
                 />
             ) : null}

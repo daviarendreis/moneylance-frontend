@@ -101,7 +101,7 @@ export default function AddTransactionForm ({ addTransaction, categories, onSubm
 
             <CategorySelect categories={categories} value={categoryId} onChange={setCategoryId} transactionType={type} />
 
-            <SlideSubmit label="Arraste para adicionar" doneLabel="Transação adicionada" />
+            <SlideSubmit label="Arraste para adicionar" />
         </form>
     )
 }

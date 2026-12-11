@@ -26,6 +26,8 @@ interface SlideCommitProps {
     landingDip?: number
     holdMs?: number
     disabled?: boolean
+    /** Peso do arraste (0 a 1): quanto maior, mais a alça "fica para trás" do dedo conforme avança. Adição do MoneyLance. */
+    weight?: number
     icon?: ReactNode
     className?: string
 }
@@ -86,6 +88,7 @@ export default function SlideCommit({
     landingDip = 0.026,
     holdMs = 1500,
     disabled = false,
+    weight = 0,
     icon,
     className = "",
 }: SlideCommitProps) {
@@ -114,6 +117,12 @@ export default function SlideCommit({
     const critical = 2 * Math.sqrt(k * mass)
     const commitSpring = { type: "spring" as const, stiffness: k, damping: critical, mass }
     const homeSpring = { ...commitSpring, damping: critical * (1 - clamp(returnBounce, 0, 0.5)) }
+
+    // Peso: a alça fica para trás do dedo e só o alcança no fim do trilho (curva u^p).
+    // Quanto maior o peso, maior o atraso no meio do caminho; ainda dá para confirmar, só exige empurrar até o fim.
+    const p = 1 + clamp(weight, 0, 1) * 0.8
+    const heavy = (raw: number) => TRAVEL * Math.pow(clamp(raw / TRAVEL, 0, 1), p)
+    const unheavy = (pos: number) => TRAVEL * Math.pow(clamp(pos / TRAVEL, 0, 1), 1 / p)
 
     const x = useMotionValue(0)
     const anchor = useMotionValue(0)
@@ -261,10 +270,10 @@ export default function SlideCommit({
         if (!g || g.id !== e.pointerId || e.clientX === undefined) return
         const at = local(e.clientX)
         if (g.grab === null) {
-            g.grab = at - x.get()
+            g.grab = at - unheavy(x.get())
             return
         }
-        const next = clamp(at - g.grab, 0, TRAVEL)
+        const next = heavy(clamp(at - g.grab, 0, TRAVEL))
         if (Math.abs(next - x.get()) > 0.5) g.moved = true
         g.hist.push([e.timeStamp ?? performance.now(), next])
         if (g.hist.length > 4) g.hist.shift()

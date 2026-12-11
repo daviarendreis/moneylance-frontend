@@ -70,7 +70,7 @@ export default function AddBillForm({ addBill, onSubmitted }: AddBillFormProps) 
                 onChange={(e) => setIsRecurring(e.target.checked)}/>
             </label>
 
-            <SlideSubmit label="Arraste para adicionar" doneLabel="Conta adicionada" />
+            <SlideSubmit label="Arraste para adicionar" />
         </form>
     )
 }
