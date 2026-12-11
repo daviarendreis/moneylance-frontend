@@ -300,3 +300,8 @@
   from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
   to { transform: translate(-50%, -50%); }
 }
+
+/* Lista de categorias aberta: a folha deixa a lista passar da borda em vez de cortá-la */
+.sheet:has(:global(.glide-select__menu)) {
+  overflow: visible;
+}
