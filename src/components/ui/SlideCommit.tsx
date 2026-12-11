@@ -118,16 +118,40 @@ export default function SlideCommit({
     const commitSpring = { type: "spring" as const, stiffness: k, damping: critical, mass }
     const homeSpring = { ...commitSpring, damping: critical * (1 - clamp(returnBounce, 0, 0.5)) }
 
-    // Peso: a alça fica para trás do dedo e só o alcança no fim do trilho (curva u^p).
-    // Quanto maior o peso, maior o atraso no meio do caminho; ainda dá para confirmar, só exige empurrar até o fim.
-    const p = 1 + clamp(weight, 0, 1) * 0.8
-    const heavy = (raw: number) => TRAVEL * Math.pow(clamp(raw / TRAVEL, 0, 1), p)
-    const unheavy = (pos: number) => TRAVEL * Math.pow(clamp(pos / TRAVEL, 0, 1), 1 / p)
-    // Mola do arraste: quanto mais peso, mais "massa" — mais lenta para acompanhar o ponteiro
+    // Peso em duas fases (adição do MoneyLance):
+    //  - até a metade do dedo, a alça é pesada: anda só até HEAVY_REACH do trilho e é puxada por uma mola macia;
+    //  - depois da metade, "destrava": anda mais rápido que o dedo, com mola firme, e chega junto no fim.
     const w = clamp(weight, 0, 1)
-    const dragSpring = w > 0 && !reduce
-        ? { type: "spring" as const, stiffness: 260 - w * 170, damping: 22 + w * 6, mass: 1 + w * 1.5 }
+    const HALF = 0.5
+    const HEAVY_REACH = HALF - w * 0.25 // peso 0.85 → a alça está em ~29% quando o dedo está em 50%
+    const p = 1 + w * 0.5
+    const heavy = (raw: number) => {
+        const u = clamp(raw / TRAVEL, 0, 1)
+        if (w === 0) return u * TRAVEL
+        const v = u <= HALF
+            ? HEAVY_REACH * Math.pow(u / HALF, p)
+            : HEAVY_REACH + (1 - HEAVY_REACH) * ((u - HALF) / (1 - HALF))
+        return v * TRAVEL
+    }
+    const unheavy = (pos: number) => {
+        const v = clamp(pos / TRAVEL, 0, 1)
+        if (w === 0) return v * TRAVEL
+        const u = v <= HEAVY_REACH
+            ? HALF * Math.pow(v / HEAVY_REACH, 1 / p)
+            : HALF + (1 - HALF) * ((v - HEAVY_REACH) / (1 - HEAVY_REACH))
+        return u * TRAVEL
+    }
+    // Mola pesada sem quique (amortecimento crítico): a alça nunca passa do dedo e volta
+    const heavyK = 260 - w * 170
+    const heavyMass = 1 + w * 1.5
+    const heavySpring = w > 0 && !reduce
+        ? { type: "spring" as const, stiffness: heavyK, damping: 2 * Math.sqrt(heavyK * heavyMass), mass: heavyMass }
         : null
+    const lightSpring = w > 0 && !reduce
+        ? { type: "spring" as const, stiffness: 700, damping: 45, mass: 0.6 }
+        : null
+    // Mola conforme a posição da alça: pesada na primeira parte, leve depois que destrava
+    const springAt = (pos: number) => (pos / TRAVEL < HEAVY_REACH ? heavySpring : lightSpring)
 
     const x = useMotionValue(0)
     const anchor = useMotionValue(0)
@@ -284,7 +308,8 @@ export default function SlideCommit({
         if (g.hist.length > 4) g.hist.shift()
         g.target = next
         // Inércia: com peso, a alça não gruda no ponteiro — é puxada por uma mola macia e chega atrasada
-        if (dragSpring) animate(x, next, dragSpring)
+        const spring = springAt(x.get())
+        if (spring) animate(x, next, spring)
         else x.set(next)
     }
 
@@ -299,8 +324,8 @@ export default function SlideCommit({
         setHeld(false)
         if (g.target >= TRAVEL) {
             // Soltou no fim mas a alça ainda está chegando: termina o percurso e só então confirma
-            if (dragSpring && x.get() < TRAVEL - 0.5) {
-                animate(x, TRAVEL, { ...dragSpring, restDelta: 0.5 }).then(() => commit(false))
+            if (lightSpring && x.get() < TRAVEL - 0.5) {
+                animate(x, TRAVEL, { ...lightSpring, restDelta: 0.5 }).then(() => commit(false))
             } else commit(false)
         }
         else if (g.moved) goHome(velocityOf(g.hist))
