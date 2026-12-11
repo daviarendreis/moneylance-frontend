@@ -33,7 +33,7 @@ interface SlideCommitProps {
 }
 
 type Phase = "idle" | "pending" | "done" | "error"
-type Grip = { id: number; grab: number | null; moved: boolean; hist: [number, number][] }
+type Grip = { id: number; grab: number | null; moved: boolean; hist: [number, number][]; target: number }
 type PointerLike = { pointerId: number; clientX?: number; timeStamp?: number }
 
 const PAD = 4
@@ -123,6 +123,11 @@ export default function SlideCommit({
     const p = 1 + clamp(weight, 0, 1) * 0.8
     const heavy = (raw: number) => TRAVEL * Math.pow(clamp(raw / TRAVEL, 0, 1), p)
     const unheavy = (pos: number) => TRAVEL * Math.pow(clamp(pos / TRAVEL, 0, 1), 1 / p)
+    // Mola do arraste: quanto mais peso, mais "massa" — mais lenta para acompanhar o ponteiro
+    const w = clamp(weight, 0, 1)
+    const dragSpring = w > 0 && !reduce
+        ? { type: "spring" as const, stiffness: 260 - w * 170, damping: 22 + w * 6, mass: 1 + w * 1.5 }
+        : null
 
     const x = useMotionValue(0)
     const anchor = useMotionValue(0)
@@ -246,7 +251,7 @@ export default function SlideCommit({
     const down = (e: ReactPointerEvent<HTMLDivElement>) => {
         if (disabled || grip.current || phase === "pending" || phase === "done" || e.button !== 0) return
         x.stop()
-        grip.current = { id: e.pointerId, grab: null, moved: false, hist: [] }
+        grip.current = { id: e.pointerId, grab: null, moved: false, hist: [], target: x.get() }
         setHeld(true)
         try {
             trackRef.current?.setPointerCapture(e.pointerId)
@@ -277,7 +282,10 @@ export default function SlideCommit({
         if (Math.abs(next - x.get()) > 0.5) g.moved = true
         g.hist.push([e.timeStamp ?? performance.now(), next])
         if (g.hist.length > 4) g.hist.shift()
-        x.set(next)
+        g.target = next
+        // Inércia: com peso, a alça não gruda no ponteiro — é puxada por uma mola macia e chega atrasada
+        if (dragSpring) animate(x, next, dragSpring)
+        else x.set(next)
     }
 
     const up = (e: PointerLike) => {
@@ -289,7 +297,12 @@ export default function SlideCommit({
             trackRef.current?.releasePointerCapture(e.pointerId)
         } catch { /* ignora */ }
         setHeld(false)
-        if (x.get() >= TRAVEL) commit(false)
+        if (g.target >= TRAVEL) {
+            // Soltou no fim mas a alça ainda está chegando: termina o percurso e só então confirma
+            if (dragSpring && x.get() < TRAVEL - 0.5) {
+                animate(x, TRAVEL, { ...dragSpring, restDelta: 0.5 }).then(() => commit(false))
+            } else commit(false)
+        }
         else if (g.moved) goHome(velocityOf(g.hist))
     }
     live.current = { move, up }
