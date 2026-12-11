@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
 import { CalendarIcon, CheckIcon, CloseIcon, PlusIcon, SwapIcon } from "./icons"
+import SwipeToast from "./SwipeToast"
 import styles from "./FabMenu.module.css"
 
 interface FabMenuProps {
@@ -27,18 +28,14 @@ export default function FabMenu({ transactionForm, billForm }: FabMenuProps) {
     const isSheet = view === "transaction" || view === "bill"
     const closeSheet = () => setView("closed")
 
-    // Aviso depois de salvar: fecha a folha (como antes) e mostra "… adicionada" por alguns segundos
-    const [toast, setToast] = useState<string | null>(null)
+    // Aviso depois de salvar: fecha a folha e empilha um toast "… adicionada" (some sozinho ou arrastando para baixo)
+    const [toasts, setToasts] = useState<{ id: number; title: string }[]>([])
     const handleSubmitted = () => {
-        setToast(view === "transaction" ? "Transação adicionada" : "Conta adicionada")
+        const title = view === "transaction" ? "Transação adicionada" : "Conta adicionada"
+        setToasts((list) => [...list, { id: Date.now(), title }])
         closeSheet()
     }
-
-    useEffect(() => {
-        if (!toast) return
-        const timer = window.setTimeout(() => setToast(null), 2600)
-        return () => window.clearTimeout(timer)
-    }, [toast])
+    const removeToast = (id: number) => setToasts((list) => list.filter((t) => t.id !== id))
 
     // ---------- Proteção da folha (só interface) ----------
     const sheetRef = useRef<HTMLDivElement>(null)
@@ -160,13 +157,23 @@ export default function FabMenu({ transactionForm, billForm }: FabMenuProps) {
                 </button>
             )}
 
-            <div className={styles.toastRegion} role="status" aria-live="polite">
-                {toast ? (
-                    <div key={toast} className={styles.toast}>
-                        <span className={styles.toastIcon}><CheckIcon size={16} /></span>
-                        {toast}
-                    </div>
-                ) : null}
+            <div className={styles.toastRegion}>
+                {toasts.map((t) => (
+                    <SwipeToast
+                        key={t.id}
+                        inline
+                        title={t.title}
+                        icon={<CheckIcon size={18} />}
+                        background="var(--color-toast-bg)"
+                        color="var(--color-toast-text)"
+                        fuseColor="var(--color-expense)"
+                        width={320}
+                        radius={16}
+                        duration={3000}
+                        className={styles.toast}
+                        onClose={() => removeToast(t.id)}
+                    />
+                ))}
             </div>
         </>
     )
