@@ -160,6 +160,8 @@
   z-index: 20;
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
+  /* O slide cresce um pouco no hover e com o arraste: sem isto aparece rolagem horizontal na folha */
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   gap: 20px;

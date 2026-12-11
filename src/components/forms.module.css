@@ -295,3 +295,43 @@
     color: var(--color-ink);
   }
 }
+
+/* "Arraste para adicionar" (SlideCommit): largura do formulário, com a sombra do antigo botão */
+.slide {
+  margin-top: 4px;
+  min-height: 58px;
+}
+
+.slide :global(.slide-commit__track) {
+  box-shadow: 0 6px 16px rgba(196, 80, 10, 0.22);
+}
+
+/* Texto da trilha em branco: o padrão (cor da alça a 45%) some sobre o laranja */
+.slide :global(.slide-commit__text--plain) {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.slide :global(.slide-commit__text--error) {
+  color: #ffffff;
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.slide :global(.slide-commit__done) {
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

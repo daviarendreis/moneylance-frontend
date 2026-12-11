@@ -4,6 +4,7 @@ import type { TransactionsType } from "../types/transactionsType";
 import CategorySelect from "./CategorySelect";
 import type { Category } from "../types/category";
 import { ArrowDownIcon, ArrowUpIcon } from "./ui/icons";
+import SlideSubmit from "./SlideSubmit"
 import forms from "./forms.module.css";
 
 interface AddTransactionFormProps {
@@ -100,7 +101,7 @@ export default function AddTransactionForm ({ addTransaction, categories, onSubm
 
             <CategorySelect categories={categories} value={categoryId} onChange={setCategoryId} transactionType={type} />
 
-            <button type="submit" className={forms.submit}>Adicionar</button>
+            <SlideSubmit label="Arraste para adicionar" />
         </form>
     )
 }
