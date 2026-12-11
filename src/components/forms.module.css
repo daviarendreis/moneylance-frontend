@@ -303,10 +303,10 @@
 }
 
 .slide :global(.slide-commit__track) {
-  box-shadow: 0 6px 16px rgba(196, 80, 10, 0.22);
+  box-shadow: 0 6px 16px rgba(140, 99, 22, 0.22);
 }
 
-/* Texto da trilha em branco: o padrão (cor da alça a 45%) some sobre o laranja */
+/* Texto da trilha em branco: o padrão (cor da alça a 45%) some sobre o latão */
 .slide :global(.slide-commit__text--plain) {
   color: rgba(255, 255, 255, 0.92);
   font-size: var(--text-body);
