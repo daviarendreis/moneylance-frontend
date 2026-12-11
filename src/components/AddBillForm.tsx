@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react"
 import type { NewBillInput } from "../types/newBillInput"
 import SlideSubmit from "./SlideSubmit"
+import DateField from "./DateField"
 import forms from "./forms.module.css"
 
 interface AddBillFormProps {
@@ -46,16 +47,7 @@ export default function AddBillForm({ addBill, onSubmitted }: AddBillFormProps) 
                 required/>
             </div>
 
-            <div className={forms.field}>
-                <label htmlFor="dueDate" className={forms.label}>Data de vencimento</label>
-                <input type="date"
-                name="dueDate"
-                id="dueDate"
-                className={forms.input}
-                value={dueDate}
-                onChange={(e) => setDueDate(e.target.value)}
-                required/>
-            </div>
+            <DateField id="dueDate" label="Data de vencimento" value={dueDate} onChange={setDueDate} required />
 
             <label htmlFor="isRecurring" className={forms.switchRow}>
                 <span className={forms.switchText}>
