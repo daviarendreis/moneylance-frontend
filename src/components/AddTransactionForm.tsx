@@ -5,6 +5,7 @@ import CategorySelect from "./CategorySelect";
 import type { Category } from "../types/category";
 import { ArrowDownIcon, ArrowUpIcon } from "./ui/icons";
 import SlideSubmit from "./SlideSubmit"
+import DateField from "./DateField"
 import forms from "./forms.module.css";
 
 interface AddTransactionFormProps {
@@ -18,6 +19,8 @@ export default function AddTransactionForm ({ addTransaction, categories, onSubm
     const [amount, setAmount] = useState<number>(0)
     const [type, setType] = useState<TransactionsType>("income")
     const [categoryId, setCategoryId] = useState<string>("")
+    // Só visual: a data escolhida não é enviada (a transação continua com a data de agora)
+    const [date, setDate] = useState<string>(() => new Date().toLocaleDateString("sv-SE"))
 
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
@@ -98,6 +101,8 @@ export default function AddTransactionForm ({ addTransaction, categories, onSubm
                 onChange={(e) => setDescription(e.target.value)}
                 required/>
             </div>
+
+            <DateField id="date" label="Data" value={date} onChange={setDate} />
 
             <CategorySelect categories={categories} value={categoryId} onChange={setCategoryId} transactionType={type} />
 

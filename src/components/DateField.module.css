@@ -1,0 +1,51 @@
+/* Botão do campo de data: mesmo visual dos inputs, com ícone e seta */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.trigger svg {
+  flex-shrink: 0;
+  color: var(--color-muted);
+}
+
+.trigger[data-empty="true"] .text {
+  color: var(--color-placeholder);
+  font-weight: 500;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  display: flex;
+  transition: transform 200ms ease;
+}
+
+.chevron[data-open="true"] {
+  transform: rotate(180deg);
+}
+
+/* Calendário aberto logo abaixo do campo */
+.panel {
+  margin-top: 8px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  border: 1px solid var(--color-field-border);
+  box-shadow: var(--shadow-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
