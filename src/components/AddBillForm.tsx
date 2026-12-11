@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react"
 import type { NewBillInput } from "../types/newBillInput"
+import SlideSubmit from "./SlideSubmit"
 import forms from "./forms.module.css"
 
 interface AddBillFormProps {
@@ -69,7 +70,7 @@ export default function AddBillForm({ addBill, onSubmitted }: AddBillFormProps) 
                 onChange={(e) => setIsRecurring(e.target.checked)}/>
             </label>
 
-            <button type="submit" className={forms.submit}>Adicionar</button>
+            <SlideSubmit label="Arraste para adicionar" doneLabel="Conta adicionada" />
         </form>
     )
 }
