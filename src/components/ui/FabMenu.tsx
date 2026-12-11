@@ -67,7 +67,8 @@ export default function FabMenu({ transactionForm, billForm }: FabMenuProps) {
     useEffect(() => {
         if (view === "closed") return
         const onKey = (event: globalThis.KeyboardEvent) => {
-            if (event.key === "Escape") setView("closed")
+            // Esc já tratado por um campo (ex.: fechar a lista de categorias) não fecha a folha
+            if (event.key === "Escape" && !event.defaultPrevented) setView("closed")
         }
         window.addEventListener("keydown", onKey)
         return () => window.removeEventListener("keydown", onKey)

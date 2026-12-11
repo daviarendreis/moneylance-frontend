@@ -89,26 +89,71 @@
 }
 
 /* Select com seta */
-.selectWrap {
+/* Categoria (GlideSelect): o botão tem a mesma cara dos outros campos */
+.glideWrap {
   position: relative;
+}
+
+.glide {
+  display: block;
+  width: 100%;
+}
+
+.glide :global(.glide-select__trigger) {
+  width: 100%;
+  height: 56px;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: var(--text-field);
+  font-weight: 600;
+  border-radius: var(--radius-control);
+  background: var(--color-field-bg);
+  border: 1px solid var(--color-field-border);
+  box-shadow: inset 0 1px 2px rgba(14, 34, 56, 0.04);
+}
+
+.glide :global(.glide-select__trigger[aria-expanded='true']),
+.glide :global(.glide-select__trigger:focus-visible) {
+  background: var(--color-field-bg);
+  border-color: var(--color-income);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-income) 20%, transparent);
+}
+
+.glide :global(.glide-select__label[data-empty]) {
+  opacity: 1;
+  color: var(--color-placeholder);
+}
+
+.glide :global(.glide-select__chevron) {
   color: var(--color-muted);
 }
 
-.selectWrap svg {
+.glide :global(.glide-select__chevron svg) {
+  width: 18px;
+  height: 18px;
+}
+
+.glide :global(.glide-select__menu) {
+  border: 1px solid var(--color-surface-border);
+  box-shadow: var(--shadow-float);
+}
+
+.glide :global(.glide-select__option) {
+  font-size: 16px;
+  padding: 0 12px;
+}
+
+/* Fica embaixo do botão, invisível: só existe para o aviso de "preencha este campo" */
+.glideRequired {
   position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
   pointer-events: none;
-}
-
-.select {
-  padding-right: 44px;
-  color: var(--color-ink);
-}
-
-.select:has(option[value=""]:checked) {
-  color: var(--color-placeholder);
 }
 
 /* Entrada / Saída */
