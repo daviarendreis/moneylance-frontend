@@ -5,7 +5,7 @@ import styles from "./ThemeToggle.module.css"
 type Theme = "light" | "dark"
 
 const STORAGE_KEY = "moneylance-theme"
-const THEME_COLOR: Record<Theme, string> = { light: "#EAF4FC", dark: "#0B1726" }
+const THEME_COLOR: Record<Theme, string> = { light: "#ECE6DA", dark: "#151315" }
 
 // Tema em uso agora: a escolha salva (data-theme no <html>) ou, sem escolha, o modo do aparelho
 function currentTheme(): Theme {
