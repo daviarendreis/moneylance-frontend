@@ -1,0 +1,137 @@
+/* "+ Nova categoria" no fim da lista: discreto, abaixo das opções */
+.addOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.addOption:active {
+  background: var(--color-hover-fill);
+}
+
+@media (hover: hover) {
+  .addOption:hover {
+    color: var(--color-ink);
+    background: var(--color-hover-fill);
+  }
+}
+
+/* Bloco que abre logo abaixo do campo de categoria */
+.create {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 14px;
+  border-radius: var(--radius-control);
+  border: 1px dashed var(--color-field-border);
+  animation: create-in 180ms ease;
+}
+
+@keyframes create-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.createTitle {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.typeField {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-field-border);
+  background: var(--color-field-bg);
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip:has(input:checked) {
+  color: var(--color-ink);
+  border-color: var(--color-income);
+  box-shadow: inset 0 0 0 1px var(--color-income);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--color-income) 55%, transparent);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cancel,
+.confirm {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: var(--text-label);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancel {
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.confirm {
+  border: none;
+  color: var(--color-on-accent);
+  background: var(--color-income);
+}
+
+.cancel:active,
+.confirm:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create {
+    animation: none;
+  }
+}

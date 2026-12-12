@@ -211,6 +211,19 @@
   visibility: visible;
 }
 
+/* Rodapé opcional do menu, separado das opções por uma linha */
+.glide-select__footer {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--gs-text) 10%, transparent);
+}
+
+/* Destaque do rodapé quando o teclado chega nele (as setas não movem o foco, só o destaque) */
+.glide-select__footer[data-active] > * {
+  color: var(--gs-text);
+  background: var(--gs-highlight);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .glide-select__menu {
     transform: none !important;
