@@ -32,6 +32,9 @@ interface GlideSelectProps {
     className?: string
     /** id do botão, para um <label htmlFor> apontar para ele */
     id?: string
+    /** Conteúdo extra no fim do menu (ex.: um botão de ação); um clique nele fecha o menu.
+     *  Pelo teclado, a seta para baixo chega nele depois da última opção, e Enter/Espaço clica no primeiro botão */
+    footer?: ReactNode
 }
 
 type Phase = "open" | "closing" | "closed"
@@ -81,6 +84,7 @@ export default function GlideSelect({
     ariaLabel = "Select",
     className = "",
     id: triggerId,
+    footer,
 }: GlideSelectProps) {
     const items = options.map(norm)
     const [inner, setInner] = useState(defaultValue ?? "")
@@ -93,6 +97,7 @@ export default function GlideSelect({
     const triggerRef = useRef<HTMLButtonElement>(null)
     const menuRef = useRef<HTMLDivElement>(null)
     const pillRef = useRef<HTMLSpanElement>(null)
+    const footerRef = useRef<HTMLDivElement>(null)
     const instant = useRef(false)
     const closeTimer = useRef<number | undefined>(undefined)
     const scrub = useRef<{ id: number; top: number } | null>(null)
@@ -132,7 +137,8 @@ export default function GlideSelect({
     useLayoutEffect(() => {
         const p = pillRef.current
         if (!p || phase !== "open") return
-        if (active === null) {
+        // Sem destaque, ou destaque no rodapé (que tem o próprio estilo): a pílula some
+        if (active === null || active >= items.length) {
             p.style.opacity = "0"
             return
         }
@@ -181,6 +187,8 @@ export default function GlideSelect({
     const onTriggerKey = (e: KeyboardEvent<HTMLButtonElement>) => {
         const k = e.key
         const n = items.length
+        // Com rodapé, existe uma posição a mais depois da última opção
+        const last = footer ? n : n - 1
         const cur = active ?? Math.max(0, selected)
         if (phase !== "open") {
             if (k === "Enter" || k === " " || k === "ArrowDown" || k === "ArrowUp") {
@@ -192,17 +200,20 @@ export default function GlideSelect({
         const go = (i: number) => {
             e.preventDefault()
             instant.current = true
-            setActive(Math.min(n - 1, Math.max(0, i)))
+            setActive(Math.min(last, Math.max(0, i)))
         }
         if (k === "ArrowDown" || k === "ArrowUp") go(active === null ? cur : cur + (k === "ArrowDown" ? 1 : -1))
-        else if (k === "Home" || k === "End") go(k === "Home" ? 0 : n - 1)
+        else if (k === "Home" || k === "End") go(k === "Home" ? 0 : last)
         else if (k === "Enter" || k === " ") {
             e.preventDefault()
-            pick(cur, true)
+            if (footer && cur === n) {
+                footerRef.current?.querySelector<HTMLElement>("button, a, [role='button']")?.click()
+                close("instant")
+            } else pick(cur, true)
         } else if (k === "Escape" || k === "Tab") {
             if (k === "Escape") e.preventDefault()
             close("instant")
-        } else if (k.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) go(typeaheadIndex(items, cur, k))
+        } else if (k.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) go(typeaheadIndex(items, Math.min(cur, n - 1), k))
     }
 
     useEffect(() => {
@@ -288,7 +299,7 @@ export default function GlideSelect({
                 aria-haspopup="listbox"
                 aria-expanded={phase === "open"}
                 aria-controls={`${id}-list`}
-                aria-activedescendant={active !== null ? `${id}-${active}` : undefined}
+                aria-activedescendant={active === null ? undefined : active >= items.length ? `${id}-footer` : `${id}-${active}`}
                 aria-label={ariaLabel}
                 disabled={disabled}
                 className="glide-select__trigger"
@@ -315,6 +326,7 @@ export default function GlideSelect({
                         id={`${id}-list`}
                         role="listbox"
                         aria-label={ariaLabel}
+                        aria-owns={footer ? `${id}-footer` : undefined}
                         className="glide-select__list"
                         data-live={active !== null ? "" : undefined}
                         onPointerOver={onListOver}
@@ -345,6 +357,19 @@ export default function GlideSelect({
                             </div>
                         ))}
                     </div>
+                    {footer ? (
+                        <div
+                            ref={footerRef}
+                            id={`${id}-footer`}
+                            role="option"
+                            aria-selected={false}
+                            className="glide-select__footer"
+                            data-active={active !== null && active >= items.length ? "" : undefined}
+                            onClick={() => close("instant")}
+                        >
+                            {footer}
+                        </div>
+                    ) : null}
                 </div>
             ) : null}
         </div>
